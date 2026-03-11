@@ -1,0 +1,39 @@
+data:
+  input_path: "data/weekly_demand.parquet"
+  target_column: "units_sold"
+  numerical_features:
+    - lag_1w_demand
+    - lag_4w_demand
+    - lag_13w_demand
+    - lag_52w_demand
+    - avg_demand_4w
+    - rolling_std_4w
+    - price
+    - promotion_discount
+    - supplier_lead_time
+    - store_size_sqft
+    - competitor_price
+    - temperature_avg
+  categorical_features:
+    - product_category
+    - region
+    - store_type
+
+model:
+  objective: "reg:squarederror"
+  n_estimators: 500
+  max_depth: 6
+  learning_rate: 0.1
+  min_child_weight: 5
+  subsample: 0.8
+  colsample_bytree: 0.8
+  eval_metric: "rmse"
+  seed: 42
+
+training:
+  test_size: 0.2
+  seed: 42
+
+output:
+  model_path: "output/best_model.json"
+  log_file: "last_run.log"
